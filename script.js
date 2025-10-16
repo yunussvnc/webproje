@@ -1,6 +1,9 @@
 // DOM Content Loaded
 document.addEventListener('DOMContentLoaded', function () {
 
+    // If true, disable all scroll-driven visual effects (header changes, parallax, reveal animations)
+    const DISABLE_SCROLL_EFFECTS = true;
+
     // Mobile Menu Toggle
     const menuToggle = document.querySelector('.menu-toggle');
     const navMenu = document.querySelector('.nav-menu');
@@ -9,28 +12,48 @@ document.addEventListener('DOMContentLoaded', function () {
         menuToggle.addEventListener('click', function () {
             navMenu.classList.toggle('active');
             menuToggle.classList.toggle('active');
+            // header height may change when mobile menu opens; recalculate CSS vars
+            try { updateHeaderHeightVar(); updateHeroOffset(); } catch (e) { }
+            // ensure recalculation after layout/transition settles
+            try { setTimeout(() => { requestAnimationFrame(() => { updateHeaderHeightVar(); updateHeroOffset(); }); }, 120); } catch (e) { }
         });
 
-        // Close menu when clicking on a link
+        // Close menu when clicking on a link, except when clicking a dropdown parent
         const navLinks = document.querySelectorAll('.nav-menu a');
         navLinks.forEach(link => {
-            link.addEventListener('click', () => {
+            link.addEventListener('click', (e) => {
+                const parentDropdown = link.closest('.dropdown');
+                // If this link is a dropdown parent toggle, open/close the submenu instead of closing nav
+                if (parentDropdown && parentDropdown.querySelector('.dropdown-menu')) {
+                    parentDropdown.classList.toggle('open');
+                    // prevent default to avoid jumping
+                    e.preventDefault();
+                    // dropdown height changed — recalc header/hero offsets now and shortly after
+                    try { updateHeaderHeightVar(); updateHeroOffset(); } catch (err) { }
+                    try { setTimeout(() => { requestAnimationFrame(() => { updateHeaderHeightVar(); updateHeroOffset(); }); }, 120); } catch (err) { }
+                    return;
+                }
+
                 navMenu.classList.remove('active');
                 menuToggle.classList.remove('active');
             });
         });
     }
 
-    // Smooth scrolling for anchor links
+    // Smooth scrolling for anchor links (skip links that are dropdown parents)
     const anchorLinks = document.querySelectorAll('a[href^="#"]');
     anchorLinks.forEach(link => {
         link.addEventListener('click', function (e) {
+            // if this anchor is inside a dropdown parent, don't perform smooth scroll here
+            if (this.closest && this.closest('.dropdown')) return;
+
             e.preventDefault();
             const targetId = this.getAttribute('href');
             const targetElement = document.querySelector(targetId);
 
             if (targetElement) {
-                const headerHeight = document.querySelector('.header').offsetHeight;
+                const headerEl = document.querySelector('.header');
+                const headerHeight = headerEl ? headerEl.offsetHeight : 0;
                 const targetPosition = targetElement.offsetTop - headerHeight - 20;
 
                 window.scrollTo({
@@ -41,89 +64,98 @@ document.addEventListener('DOMContentLoaded', function () {
         });
     });
 
-    // Header scroll effect
+    // Header scroll effect (guard if header missing)
     const header = document.querySelector('.header');
+
+    // Update CSS variable --header-height based on actual header height so CSS offsets match DOM
+    function updateHeaderHeightVar() {
+        const headerEl = document.querySelector('.header');
+        const height = headerEl ? headerEl.offsetHeight : 0;
+        try {
+            document.documentElement.style.setProperty('--header-height', `${height}px`);
+        } catch (e) {
+            // ignore in old browsers
+        }
+    }
+    // Apply inline body padding equal to header height to guard against layout shift on mobile
+    function applyInlineBodyPadding() {
+        try {
+            const headerEl = document.querySelector('.header');
+            const h = headerEl ? headerEl.offsetHeight : 0;
+            document.body.style.paddingTop = h + 'px';
+        } catch (e) { }
+    }
+    // Update CSS variable --hero-offset so sections below hero are pushed down to avoid overlap
+    function updateHeroOffset() {
+        const heroEl = document.querySelector('.hero');
+        const headerEl = document.querySelector('.header');
+        const heroH = heroEl ? heroEl.offsetHeight : 0;
+        const headerH = headerEl ? headerEl.offsetHeight : 0;
+        // Compute raw offset (distance from header bottom to hero bottom)
+        const raw = Math.max(heroH - headerH, 0);
+        // Reduce the gap: add small extra spacing and clamp to a reasonable range
+        const offset = Math.min(Math.max(raw + 10, 10), 80); // between 10px and 80px
+        try {
+            document.documentElement.style.setProperty('--hero-offset', `${offset}px`);
+        } catch (e) { }
+    }
+    // initial update and on resize
+    updateHeaderHeightVar();
+    updateHeroOffset();
+    applyInlineBodyPadding();
+    window.addEventListener('resize', updateHeaderHeightVar);
+    window.addEventListener('resize', updateHeroOffset);
+    window.addEventListener('resize', function () { try { applyInlineBodyPadding(); } catch (e) { } });
+    // Ensure correct values after all resources (fonts/images) loaded
+    window.addEventListener('load', function () {
+        try { updateHeaderHeightVar(); updateHeroOffset(); applyInlineBodyPadding(); } catch (e) { }
+    });
     let lastScrollTop = 0;
 
-    window.addEventListener('scroll', function () {
-        const scrollTop = window.pageYOffset || document.documentElement.scrollTop;
+    if (!DISABLE_SCROLL_EFFECTS) {
+        window.addEventListener('scroll', function () {
+            const scrollTop = window.pageYOffset || document.documentElement.scrollTop;
 
-        if (scrollTop > 100) {
-            header.style.background = 'rgba(255, 255, 255, 0.95)';
-            header.style.backdropFilter = 'blur(10px)';
-        } else {
-            header.style.background = '#fff';
-            header.style.backdropFilter = 'none';
-        }
-
-        lastScrollTop = scrollTop;
-    });
-
-    // Intersection Observer for animations
-    const observerOptions = {
-        threshold: 0.1,
-        rootMargin: '0px 0px -50px 0px'
-    };
-
-    const observer = new IntersectionObserver(function (entries) {
-        entries.forEach(entry => {
-            if (entry.isIntersecting) {
-                entry.target.style.opacity = '1';
-                entry.target.style.transform = 'translateY(0)';
-            }
-        });
-    }, observerOptions);
-
-    // Observe elements for animation
-    const animatedElements = document.querySelectorAll('.service-card, .testimonial-card, .blog-card, .process-step');
-    animatedElements.forEach(el => {
-        el.style.opacity = '0';
-        el.style.transform = 'translateY(30px)';
-        el.style.transition = 'opacity 0.6s ease, transform 0.6s ease';
-        observer.observe(el);
-    });
-
-    // Contact form handling
-    const contactForm = document.querySelector('.contact-form-element');
-    if (contactForm) {
-        contactForm.addEventListener('submit', async function (e) {
-            e.preventDefault();
-
-            const submitBtn = this.querySelector('.submit-btn');
-            const originalText = submitBtn.textContent;
-            submitBtn.textContent = 'Gönderiliyor...';
-            submitBtn.disabled = true;
-
-            const payload = {
-                name: this.elements['name']?.value || '',
-                email: this.elements['email']?.value || '',
-                phone: this.elements['phone']?.value || '',
-                subject: this.elements['subject']?.value || '',
-                message: this.elements['message']?.value || ''
-            };
-
-            try {
-                const apiBase = window.API_BASE_URL || 'http://localhost:3000';
-                const res = await fetch(`${apiBase}/api/contact`, {
-                    method: 'POST',
-                    headers: { 'Content-Type': 'application/json' },
-                    body: JSON.stringify(payload)
-                });
-                const data = await res.json();
-                if (res.ok && data.ok) {
-                    showNotification('Mesajınız başarıyla gönderildi!', 'success');
-                    this.reset();
+            if (header) {
+                if (scrollTop > 100) {
+                    header.style.background = 'rgba(255, 255, 255, 0.95)';
+                    header.style.backdropFilter = 'blur(10px)';
                 } else {
-                    showNotification('Gönderim başarısız: ' + (data.error || 'Bilinmeyen hata'), 'error');
+                    header.style.background = '#fff';
+                    header.style.backdropFilter = 'none';
                 }
-            } catch (err) {
-                showNotification('Sunucuya ulaşılamıyor. Lütfen daha sonra tekrar deneyin.', 'error');
-            } finally {
-                submitBtn.textContent = originalText;
-                submitBtn.disabled = false;
             }
+
+            lastScrollTop = scrollTop;
         });
     }
+
+    // Intersection Observer for animations
+    if (!DISABLE_SCROLL_EFFECTS) {
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver(function (entries) {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.opacity = '1';
+                    entry.target.style.transform = 'translateY(0)';
+                }
+            });
+        }, observerOptions);
+
+        // Observe elements for animation
+        const animatedElements = document.querySelectorAll('.service-card, .testimonial-card, .blog-card, .process-step');
+        animatedElements.forEach(el => {
+            el.style.opacity = '0';
+            el.style.transform = 'translateY(30px)';
+            el.style.transition = 'opacity 0.6s ease, transform 0.6s ease';
+            observer.observe(el);
+        });
+    }
+
 
     // Quote button functionality
     const quoteBtn = document.querySelector('.quote-btn');
@@ -132,7 +164,8 @@ document.addEventListener('DOMContentLoaded', function () {
     function scrollToContact() {
         const contactSection = document.querySelector('.contact-form');
         if (contactSection) {
-            const headerHeight = document.querySelector('.header').offsetHeight;
+            const headerEl = document.querySelector('.header');
+            const headerHeight = headerEl ? headerEl.offsetHeight : 0;
             const targetPosition = contactSection.offsetTop - headerHeight - 20;
 
             window.scrollTo({
@@ -246,22 +279,28 @@ document.addEventListener('DOMContentLoaded', function () {
             max-width: 400px;
         `;
 
-        notification.querySelector('.notification-content').style.cssText = `
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            gap: 15px;
-        `;
+        const contentEl = notification.querySelector('.notification-content');
+        const closeBtn = notification.querySelector('.notification-close');
+        if (contentEl) {
+            contentEl.style.cssText = `
+                display: flex;
+                align-items: center;
+                justify-content: space-between;
+                gap: 15px;
+            `;
+        }
 
-        notification.querySelector('.notification-close').style.cssText = `
-            background: none;
-            border: none;
-            color: white;
-            font-size: 20px;
-            cursor: pointer;
-            padding: 0;
-            line-height: 1;
-        `;
+        if (closeBtn) {
+            closeBtn.style.cssText = `
+                background: none;
+                border: none;
+                color: white;
+                font-size: 20px;
+                cursor: pointer;
+                padding: 0;
+                line-height: 1;
+            `;
+        }
 
         // Add to document
         document.body.appendChild(notification);
@@ -272,10 +311,12 @@ document.addEventListener('DOMContentLoaded', function () {
         }, 100);
 
         // Close button functionality
-        notification.querySelector('.notification-close').addEventListener('click', () => {
-            notification.style.transform = 'translateX(400px)';
-            setTimeout(() => notification.remove(), 300);
-        });
+        if (closeBtn) {
+            closeBtn.addEventListener('click', () => {
+                notification.style.transform = 'translateX(400px)';
+                setTimeout(() => notification.remove(), 300);
+            });
+        }
 
         // Auto remove after 5 seconds
         setTimeout(() => {
@@ -286,9 +327,25 @@ document.addEventListener('DOMContentLoaded', function () {
         }, 5000);
     }
 
+    // Replace testimonial contents with a placeholder message
+    (function replaceTestimonialContents() {
+        const testimonialCards = document.querySelectorAll('.testimonial-card');
+        if (!testimonialCards || testimonialCards.length === 0) return;
+
+        testimonialCards.forEach(card => {
+            // Prefer to replace only the testimonial content region if present
+            const contentEl = card.querySelector('.testimonial-content');
+            if (contentEl) {
+                contentEl.innerHTML = '<p class="coming-soon">Yorumlar yakında eklenecek.</p>';
+            } else {
+                card.innerHTML = '<p class="coming-soon">Yorumlar yakında eklenecek.</p>';
+            }
+        });
+    })();
+
     // Parallax effect for hero section
     const hero = document.querySelector('.hero');
-    if (hero) {
+    if (!DISABLE_SCROLL_EFFECTS && hero) {
         window.addEventListener('scroll', function () {
             const scrolled = window.pageYOffset;
             const parallaxSpeed = 0.5;
@@ -298,55 +355,57 @@ document.addEventListener('DOMContentLoaded', function () {
 
     // Counter animation for stats
     const statNumbers = document.querySelectorAll('.stat-item h3');
-    const statsObserver = new IntersectionObserver(function (entries) {
-        entries.forEach(entry => {
-            if (entry.isIntersecting) {
-                const target = entry.target;
-                const finalNumber = target.textContent;
+    if (!DISABLE_SCROLL_EFFECTS) {
+        const statsObserver = new IntersectionObserver(function (entries) {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    const target = entry.target;
+                    const finalNumber = target.textContent;
 
-                // Extract number from text (assuming format like "100+" or just "100")
-                const numberMatch = finalNumber.match(/\d+/);
-                if (numberMatch) {
-                    const finalValue = parseInt(numberMatch[0]);
-                    let currentValue = 0;
-                    const increment = finalValue / 50; // 50 steps
+                    // Extract number from text (assuming format like "100+" or just "100")
+                    const numberMatch = finalNumber.match(/\d+/);
+                    if (numberMatch) {
+                        const finalValue = parseInt(numberMatch[0]);
+                        let currentValue = 0;
+                        const increment = finalValue / 50; // 50 steps
 
-                    const counter = setInterval(() => {
-                        currentValue += increment;
-                        if (currentValue >= finalValue) {
-                            target.textContent = finalNumber;
-                            clearInterval(counter);
-                        } else {
-                            target.textContent = Math.floor(currentValue) + (finalNumber.includes('+') ? '+' : '');
-                        }
-                    }, 30);
+                        const counter = setInterval(() => {
+                            currentValue += increment;
+                            if (currentValue >= finalValue) {
+                                target.textContent = finalNumber;
+                                clearInterval(counter);
+                            } else {
+                                target.textContent = Math.floor(currentValue) + (finalNumber.includes('+') ? '+' : '');
+                            }
+                        }, 30);
+                    }
+
+                    statsObserver.unobserve(target);
                 }
+            });
+        }, { threshold: 0.5 });
 
-                statsObserver.unobserve(target);
-            }
+        statNumbers.forEach(stat => {
+            statsObserver.observe(stat);
         });
-    }, { threshold: 0.5 });
-
-    statNumbers.forEach(stat => {
-        statsObserver.observe(stat);
-    });
+    }
 
     // Add loading animation to buttons
     function addButtonLoadingEffect(button) {
         button.addEventListener('click', function () {
             const originalText = this.textContent;
             this.textContent = 'Yükleniyor...';
-            this.disabled = true;
+            if ('disabled' in this) this.disabled = true;
 
             setTimeout(() => {
                 this.textContent = originalText;
-                this.disabled = false;
+                if ('disabled' in this) this.disabled = false;
             }, 2000);
         });
     }
 
-    // Apply loading effect to all buttons
-    const allButtons = document.querySelectorAll('button, .cta-btn, .submit-btn, .view-all-btn');
+    // Apply loading effect to all non-submit buttons (avoid interfering with form submit)
+    const allButtons = document.querySelectorAll('button:not([type="submit"]):not(.submit-btn), .cta-btn, .view-all-btn');
     allButtons.forEach(button => {
         if (!button.classList.contains('notification-close')) {
             addButtonLoadingEffect(button);
@@ -375,7 +434,9 @@ document.addEventListener('DOMContentLoaded', function () {
                 pointer-events: none;
             `;
 
-            this.style.position = 'relative';
+            // Ensure container can hold absolute children
+            const computed = window.getComputedStyle(this);
+            if (computed.position === 'static') this.style.position = 'relative';
             this.style.overflow = 'hidden';
             this.appendChild(ripple);
 
@@ -473,6 +534,4 @@ document.addEventListener('DOMContentLoaded', function () {
         this.style.transform = 'scale(1)';
         this.style.background = '#007bff';
     });
-
-    console.log('UG Ajans website loaded successfully!');
 });
