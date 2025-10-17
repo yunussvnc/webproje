@@ -276,7 +276,7 @@
             <p>İhtiyaçlarınıza uygun özel çözümler sunmak ve projelerinizi başarıyla sonuçlandırmak için buradayız.
                 Bizimle iletişime geçin, hayallerinizi gerçeğe dönüştürelim!</p>
 
-            <form action="https://formspree.io/f/xldpazyw" method="POST" class="contact-form-element">
+            <form id="contact-form" class="contact-form-element">
                 <div class="form-row">
                     <input type="text" name="name" placeholder="Adınız" required>
                     <input type="email" name="email" placeholder="E-posta" required>
@@ -386,10 +386,52 @@
     </a>
 
     <script>
-        // Prod ortamda bu değeri kendi domaininizle değiştirin
-        window.API_BASE_URL = 'http://localhost:3000';
-    </script>
+    // Backend URL ve portu güncelledik
+    window.API_BASE_URL = 'http://localhost:5000'; // Yerel geliştirme için
+    // window.API_BASE_URL = 'https://api.cemajans.com'; // Prod ortam için
+</script>
     <script src="script.js"></script>
+    <script>
+        (function () {
+            const form = document.getElementById('contact-form');
+            if (!form) return;
+
+            form.addEventListener('submit', async function (e) {
+                e.preventDefault();
+                const btn = form.querySelector('button[type="submit"]');
+                const originalText = btn ? btn.textContent : 'Gönderiliyor...';
+                if (btn) { btn.disabled = true; btn.textContent = 'Gönderiliyor...'; }
+
+                const formData = new FormData(form);
+                const payload = {};
+                formData.forEach((v, k) => payload[k] = v);
+
+                const base = window.API_BASE_URL || '';
+                const url = base + '/api/contact';
+
+                try {
+                    const res = await fetch(url, {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify(payload)
+                    });
+                    const data = await res.json();
+                    if (data && data.success) {
+                        window.showNotification && showNotification('Mesajınız başarıyla gönderildi. Teşekkürler!', 'success');
+                        form.reset();
+                    } else {
+                        const err = (data && data.error) ? data.error : 'Gönderim sırasında bir hata oluştu.';
+                        window.showNotification && showNotification(err, 'error');
+                    }
+                } catch (err) {
+                    console.error(err);
+                    window.showNotification && showNotification('Sunucuya bağlanırken hata oluştu.', 'error');
+                } finally {
+                    if (btn) { btn.disabled = false; btn.textContent = originalText; }
+                }
+            });
+        })();
+    </script>
 </body>
 
 </html>

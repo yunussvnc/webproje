@@ -6,8 +6,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>İletişim | CEM AJANS</title>
     <link rel="stylesheet" href="style.css">
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap"
-        rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
 </head>
 
@@ -24,8 +23,7 @@
             </div>
             <nav class="navbar">
                 <div class="nav-brand">
-                    <a href="index.html" aria-label="Logo"><img src="resimler\/logoo.jpg" alt="CEM AJANS"
-                            style="height:80px;"></a>
+                    <a href="index.html" aria-label="Logo"><img src="resimler/logoo.jpg" alt="CEM AJANS" style="height:80px;"></a>
                 </div>
                 <ul class="nav-menu">
                     <li><a href="index.html#home">Anasayfa</a></li>
@@ -71,7 +69,7 @@
         <div class="container">
             <h2>İletişim Formunu Doldurun</h2>
             <p>İhtiyaçlarınıza uygun özel çözümler sunmak ve projelerinizi başarıyla sonuçlandırmak için buradayız.</p>
-            <form action="https://formspree.io/f/xldpazyw" method="POST" class="contact-form-element">
+            <form id="contact-form" class="contact-form-element">
                 <div class="form-row">
                     <input type="text" name="name" placeholder="Adınız" required>
                     <input type="email" name="email" placeholder="E-posta" required>
@@ -83,6 +81,8 @@
                 <textarea name="message" placeholder="Mesajınız" rows="5" required></textarea>
                 <button type="submit" class="submit-btn">Mesaj Gönder</button>
             </form>
+
+            <div id="formMessage" class="message" style="margin-top:20px;"></div>
 
             <div class="contact-info-grid" style="margin-top:40px;">
                 <div class="contact-info-item">
@@ -108,8 +108,57 @@
 
     <script src="script.js"></script>
     <script>
-        // Bu sayfaya özel: CTA butonu zaten ayrı sayfa; ekstra işlem yok
+        (function () {
+            const form = document.getElementById('contact-form');
+            const messageEl = document.getElementById('formMessage');
+            if (!form) return;
+
+            form.addEventListener('submit', async function (e) {
+                e.preventDefault();
+                messageEl.textContent = '';
+                messageEl.className = 'message';
+
+                const btn = form.querySelector('button[type="submit"]');
+                const originalText = btn ? btn.textContent : 'Gönderiliyor...';
+                if (btn) { btn.disabled = true; btn.textContent = 'Gönderiliyor...'; }
+
+                const formData = new FormData(form);
+                const payload = Object.fromEntries(formData.entries());
+
+                try {
+                    const res = await fetch('http://localhost:5000/api/contact', {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify(payload)
+                    });
+
+                    const data = await res.json();
+
+                    if (data.success) {
+                        messageEl.textContent = 'Mesajınız başarıyla gönderildi!';
+                        messageEl.classList.add('success');
+                        form.reset();
+                    } else {
+                        const errMsg = data.error || 'Mesaj gönderilemedi.';
+                        messageEl.textContent = errMsg;
+                        messageEl.classList.add('error');
+                    }
+                } catch (err) {
+                    console.error(err);
+                    messageEl.textContent = 'Sunucuya bağlanılamadı.';
+                    messageEl.classList.add('error');
+                } finally {
+                    if (btn) { btn.disabled = false; btn.textContent = originalText; }
+                }
+            });
+        })();
     </script>
+
+    <style>
+        .message { font-weight: bold; margin-top: 10px; }
+        .success { color: green; }
+        .error { color: red; }
+    </style>
 </body>
 
 </html>

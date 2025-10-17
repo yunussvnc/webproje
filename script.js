@@ -23,10 +23,13 @@ document.addEventListener('DOMContentLoaded', function () {
         navLinks.forEach(link => {
             link.addEventListener('click', (e) => {
                 const parentDropdown = link.closest('.dropdown');
-                // If this link is a dropdown parent toggle, open/close the submenu instead of closing nav
-                if (parentDropdown && parentDropdown.querySelector('.dropdown-menu')) {
+                // Only treat the link as a dropdown toggle if it's the top-level anchor
+                // directly inside the .dropdown (i.e. the toggle), not a submenu item.
+                const isTopLevelDropdownToggle = parentDropdown && parentDropdown === link.parentElement && parentDropdown.querySelector('.dropdown-menu');
+
+                if (isTopLevelDropdownToggle) {
                     parentDropdown.classList.toggle('open');
-                    // prevent default to avoid jumping
+                    // prevent default to avoid jumping when toggling
                     e.preventDefault();
                     // dropdown height changed — recalc header/hero offsets now and shortly after
                     try { updateHeaderHeightVar(); updateHeroOffset(); } catch (err) { }
@@ -34,6 +37,7 @@ document.addEventListener('DOMContentLoaded', function () {
                     return;
                 }
 
+                // For regular links (including submenu items), close the mobile nav if open and let the link behave normally
                 navMenu.classList.remove('active');
                 menuToggle.classList.remove('active');
             });
@@ -326,6 +330,9 @@ document.addEventListener('DOMContentLoaded', function () {
             }
         }, 5000);
     }
+
+    // Expose notification helper globally so page-specific scripts can use it
+    try { window.showNotification = showNotification; } catch (e) { }
 
     // Replace testimonial contents with a placeholder message
     (function replaceTestimonialContents() {
