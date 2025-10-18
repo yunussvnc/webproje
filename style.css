@@ -172,14 +172,30 @@ h3 {
     display: none;
     flex-direction: column;
     cursor: pointer;
+    padding: 8px;
+    z-index: 1001;
 }
 
 .menu-toggle span {
     width: 25px;
     height: 3px;
-    background: #fff;
+    background: #333;
     margin: 3px 0;
     transition: 0.3s;
+    border-radius: 2px;
+}
+
+/* Hamburger menu animasyonu */
+.menu-toggle.active span:nth-child(1) {
+    transform: rotate(45deg) translate(5px, 5px);
+}
+
+.menu-toggle.active span:nth-child(2) {
+    opacity: 0;
+}
+
+.menu-toggle.active span:nth-child(3) {
+    transform: rotate(-45deg) translate(7px, -6px);
 }
 
 .navbar {
@@ -190,28 +206,16 @@ h3 {
     background: #fff;
 }
 
-/* Logo text styling - referans siteye uygun */
-.logo-text {
-    display: flex;
-    flex-direction: column;
-    align-items: flex-start;
+/* Logo styling - kırmızı renk */
+.logo-img {
+    height: 80px;
+    filter: hue-rotate(0deg) saturate(2) brightness(0.8);
+    transition: all 0.3s ease;
 }
 
-.logo-main {
-    font-size: 2.5rem;
-    font-weight: 800;
-    color: #007bff;
-    line-height: 1;
-    text-transform: lowercase;
-}
-
-.logo-sub {
-    font-size: 0.9rem;
-    font-weight: 600;
-    color: #1a1a1a;
-    line-height: 1;
-    margin-top: -2px;
-    letter-spacing: 1px;
+.logo-img:hover {
+    filter: hue-rotate(0deg) saturate(2.5) brightness(1);
+    transform: scale(1.05);
 }
 
 /* Responsive: reduce logo (and header height) on small screens to avoid layout issues */
@@ -220,12 +224,8 @@ h3 {
         --header-height: 80px;
     }
 
-    .logo-main {
-        font-size: 2rem;
-    }
-
-    .logo-sub {
-        font-size: 0.8rem;
+    .logo-img {
+        height: 70px;
     }
 
     .header {
@@ -311,19 +311,61 @@ h3 {
         /* Menü Öğeleri */
         .nav-menu li {
             padding: 15px 0;
-            border-top: 1px solid #eee;
+            border-bottom: 1px solid #eee;
+            list-style: none;
+        }
+
+        .nav-menu li:last-child {
+            border-bottom: none;
+        }
+
+        .nav-menu li a {
+            color: #333;
+            text-decoration: none;
+            font-weight: 500;
+            font-size: 1.1rem;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .nav-menu li a:hover {
+            color: #007bff;
         }
 
         /* Dropdown Menüyü Mobil İçin Alt Alta Ayarla */
         .nav-menu .dropdown-menu {
             position: static;
-            /* Pozisyonu sabitle, mobil akışa uysun */
-            background-color: #eee;
+            background-color: #f8f9fa;
             width: 100%;
             margin-top: 10px;
-            padding-bottom: 10px;
+            padding: 10px 0;
             display: none;
-            /* Mobil Dropdown'u varsayılan olarak gizle */
+            border-radius: 5px;
+            box-shadow: none;
+            opacity: 1;
+            visibility: visible;
+            transform: none;
+        }
+
+        .nav-menu .dropdown-menu li {
+            padding: 8px 0;
+            border-bottom: 1px solid #e9ecef;
+        }
+
+        .nav-menu .dropdown-menu li:last-child {
+            border-bottom: none;
+        }
+
+        .nav-menu .dropdown-menu a {
+            color: #666;
+            font-size: 1rem;
+            padding: 5px 15px;
+        }
+
+        .nav-menu .dropdown-menu a:hover {
+            color: #007bff;
+            background: none;
         }
 
         /* Dropdown açık sınıfı (JS ile eklenecek) */
@@ -1220,15 +1262,12 @@ h3 {
 
     .menu-toggle {
         display: flex;
+        order: 2;
     }
 
     /* Mobile logo styling */
-    .logo-main {
-        font-size: 1.8rem;
-    }
-
-    .logo-sub {
-        font-size: 0.75rem;
+    .logo-img {
+        height: 60px;
     }
 
     .nav-menu {
@@ -1238,15 +1277,17 @@ h3 {
         width: 100%;
         background: #fff;
         flex-direction: column;
-        padding: 16px 18px;
+        padding: 20px;
         box-shadow: 0 5px 15px rgba(0, 0, 0, 0.08);
-        transform: translateY(-110%);
-        transition: transform 0.28s ease;
+        transform: translateX(-100%);
+        transition: transform 0.3s ease;
         z-index: 1200;
+        height: calc(100vh - var(--header-height));
+        overflow-y: auto;
     }
 
     .nav-menu.active {
-        transform: translateY(0);
+        transform: translateX(0);
     }
 
     /* make CTA compact on mobile */
@@ -1788,12 +1829,8 @@ html {
     }
 
     /* smaller logo for very small screens */
-    .logo-main {
-        font-size: 1.6rem;
-    }
-
-    .logo-sub {
-        font-size: 0.7rem;
+    .logo-img {
+        height: 50px;
     }
 
     /* make header compact and ensure menu opens under header */
