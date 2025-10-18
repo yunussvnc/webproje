@@ -18,8 +18,7 @@ const Contact = require('./admin/models/Contact');
 // Load environment variables
 dotenv.config();
 
-// Get current directory
-const __dirname = path.dirname(__filename);
+// Get current directory (__dirname is available in CommonJS)
 
 const app = express();
 
@@ -97,11 +96,11 @@ app.post('/api/contact', contactLimiter, async (req, res) => {
         const phone = clean(value.phone || '-');
 
         // SMTP config
-        const smtpUser = process.env.EMAIL_USER;
-        const smtpPass = process.env.EMAIL_PASS;
-        const smtpHost = process.env.EMAIL_HOST || 'smtp.gmail.com';
-        const smtpPort = Number(process.env.EMAIL_PORT || 465);
-        const smtpSecure = process.env.EMAIL_SECURE ? process.env.EMAIL_SECURE === 'true' : smtpPort === 465;
+        const smtpUser = process.env.SMTP_USER || process.env.EMAIL_USER;
+        const smtpPass = process.env.SMTP_PASS || process.env.EMAIL_PASS;
+        const smtpHost = process.env.SMTP_HOST || process.env.EMAIL_HOST || 'smtp.gmail.com';
+        const smtpPort = Number(process.env.SMTP_PORT || process.env.EMAIL_PORT || 465);
+        const smtpSecure = process.env.SMTP_SECURE ? process.env.SMTP_SECURE === 'true' : (process.env.EMAIL_SECURE ? process.env.EMAIL_SECURE === 'true' : smtpPort === 465);
 
         if (!smtpUser || !smtpPass) {
             console.error('SMTP credentials missing in .env');
@@ -113,22 +112,43 @@ app.post('/api/contact', contactLimiter, async (req, res) => {
             port: smtpPort,
             secure: smtpSecure,
             auth: { user: smtpUser, pass: smtpPass },
+            tls: {
+                rejectUnauthorized: false
+            }
         });
 
-        const to = process.env.EMAIL_TO || smtpUser;
+        const to = process.env.MAIL_TO || process.env.EMAIL_TO || smtpUser;
 
         const mailOptions = {
-            from: `${name} <${email}>`,
+            from: `"CEM AJANS Web Sitesi" <${smtpUser}>`,
             to,
-            subject: `[İletişim Formu] ${subject}`,
+            subject: `CEM AJANS - Yeni İletişim Talebi: ${subject}`,
             replyTo: email,
-            text: `İsim: ${name}\nE-posta: ${email}\nTelefon: ${phone}\n\nMesaj:\n${message}`,
-            html: `<h3>İletişim Formu</h3>
-                   <p><strong>İsim:</strong> ${name}</p>
-                   <p><strong>E-posta:</strong> ${email}</p>
-                   <p><strong>Telefon:</strong> ${phone}</p>
-                   <hr/>
-                   <p>${message.replace(/\n/g, '<br/>')}</p>`
+            text: `CEM AJANS Web Sitesi - Yeni İletişim Talebi\n\nİsim: ${name}\nE-posta: ${email}\nTelefon: ${phone}\nKonu: ${subject}\n\nMesaj:\n${message}\n\n---\nBu mesaj CEM AJANS web sitesindeki iletişim formundan gönderilmiştir.`,
+            html: `
+                <div style="font-family: Arial, sans-serif; max-width: 600px; margin: 0 auto;">
+                    <div style="background: #2c3e50; color: white; padding: 20px; text-align: center;">
+                        <h2 style="margin: 0;">CEM AJANS</h2>
+                        <p style="margin: 5px 0 0 0;">Yeni İletişim Talebi</p>
+                    </div>
+                    <div style="padding: 20px; background: #f8f9fa;">
+                        <h3 style="color: #2c3e50; margin-top: 0;">İletişim Bilgileri</h3>
+                        <p><strong>İsim:</strong> ${name}</p>
+                        <p><strong>E-posta:</strong> <a href="mailto:${email}">${email}</a></p>
+                        <p><strong>Telefon:</strong> ${phone}</p>
+                        <p><strong>Konu:</strong> ${subject}</p>
+                        <hr style="border: 1px solid #ddd; margin: 20px 0;">
+                        <h4 style="color: #2c3e50;">Mesaj:</h4>
+                        <div style="background: white; padding: 15px; border-left: 4px solid #3498db;">
+                            ${message.replace(/\n/g, '<br/>')}
+                        </div>
+                    </div>
+                    <div style="background: #ecf0f1; padding: 15px; text-align: center; font-size: 12px; color: #7f8c8d;">
+                        <p>Bu mesaj CEM AJANS web sitesindeki iletişim formundan gönderilmiştir.</p>
+                        <p>Yanıtlamak için yukarıdaki e-posta adresini kullanabilirsiniz.</p>
+                    </div>
+                </div>
+            `
         };
 
         await transporter.sendMail(mailOptions);

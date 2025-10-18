@@ -1,0 +1,52 @@
+[
+  {
+    "id": "1760780763920",
+    "name": "Test User",
+    "email": "test@example.com",
+    "phone": "05551234567",
+    "message": "Bu bir test mesajıdır.",
+    "status": "new",
+    "createdAt": "2025-10-18T09:46:03.920Z",
+    "updatedAt": "2025-10-18T09:46:03.920Z"
+  },
+  {
+    "id": "1760780771932",
+    "name": "Cem Ajans Test",
+    "email": "test@cemajans.com",
+    "phone": "05551234567",
+    "message": "Merhaba, web sitesindeki ileti�Yim formunu test ediyorum. Mail gönderme sistemi çalı�Yıyor mu?",
+    "status": "new",
+    "createdAt": "2025-10-18T09:46:11.932Z",
+    "updatedAt": "2025-10-18T09:46:11.932Z"
+  },
+  {
+    "id": "1760780837900",
+    "name": "Yunusemre Sevinç",
+    "email": "erurumyunus@gmail.com",
+    "phone": "05454690647",
+    "message": "merhaba",
+    "status": "new",
+    "createdAt": "2025-10-18T09:47:17.900Z",
+    "updatedAt": "2025-10-18T09:47:17.900Z"
+  },
+  {
+    "id": "1760780943320",
+    "name": "Test Kullanıcı",
+    "email": "test@example.com",
+    "phone": "05551234567",
+    "message": "Bu bir test mesajıdır. Mail gönderme sistemi çalı�Yıyor mu?",
+    "status": "new",
+    "createdAt": "2025-10-18T09:49:03.320Z",
+    "updatedAt": "2025-10-18T09:49:03.320Z"
+  },
+  {
+    "id": "1760781006601",
+    "name": "Yunusemre Sevinç",
+    "email": "erurumyunus@gmail.com",
+    "phone": "545 469 06 47",
+    "message": "merhaba",
+    "status": "new",
+    "createdAt": "2025-10-18T09:50:06.601Z",
+    "updatedAt": "2025-10-18T09:50:06.601Z"
+  }
+]
