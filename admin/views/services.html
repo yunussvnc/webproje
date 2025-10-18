@@ -1,0 +1,97 @@
+<div class="services-page">
+    <div class="page-header">
+        <h2>Hizmetler</h2>
+        <div class="page-actions">
+            <a href="/admin/services/new" class="btn btn-primary">
+                <i class="fas fa-plus"></i>
+                Yeni Hizmet
+            </a>
+        </div>
+    </div>
+
+    <div class="services-list">
+        {{#each services}}
+        <div class="service-item {{#unless isActive}}inactive{{/unless}}">
+            <div class="service-info">
+                <div class="service-icon">
+                    <i class="{{icon}}"></i>
+                </div>
+                <div class="service-details">
+                    <h3>{{title}}</h3>
+                    <p>{{shortDescription}}</p>
+                    <div class="service-meta">
+                        <span class="status-badge {{#if isActive}}status-active{{else}}status-inactive{{/if}}">
+                            {{#if isActive}}Aktif{{else}}Pasif{{/if}}
+                        </span>
+                        <span class="order-info">Sıra: {{order}}</span>
+                    </div>
+                </div>
+            </div>
+            <div class="service-actions">
+                <a href="/admin/services/{{id}}/edit" class="btn btn-sm btn-primary">
+                    <i class="fas fa-edit"></i>
+                    Düzenle
+                </a>
+                <button class="btn btn-sm {{#if isActive}}btn-warning{{else}}btn-success{{/if}}" 
+                        onclick="toggleStatus('{{id}}')">
+                    <i class="fas fa-power-off"></i>
+                    {{#if isActive}}Pasif Et{{else}}Aktif Et{{/if}}
+                </button>
+                <button class="btn btn-sm btn-danger" onclick="deleteService('{{id}}')">
+                    <i class="fas fa-trash"></i>
+                    Sil
+                </button>
+            </div>
+        </div>
+        {{/each}}
+    </div>
+
+    {{#unless services.length}}
+    <div class="empty-state">
+        <i class="fas fa-cogs"></i>
+        <h3>Henüz hizmet eklenmemiş</h3>
+        <p>İlk hizmetinizi eklemek için yukarıdaki "Yeni Hizmet" butonuna tıklayın.</p>
+        <a href="/admin/services/new" class="btn btn-primary">Hizmet Ekle</a>
+    </div>
+    {{/unless}}
+</div>
+
+<script>
+function toggleStatus(id) {
+    fetch(`/admin/api/services/${id}/toggle-status`, {
+        method: 'POST'
+    })
+    .then(response => response.json())
+    .then(data => {
+        if (data.ok) {
+            location.reload();
+        } else {
+            alert('Hata: ' + data.message);
+        }
+    })
+    .catch(error => {
+        console.error('Error:', error);
+        alert('Bir hata oluştu');
+    });
+}
+
+function deleteService(id) {
+    if (confirm('Bu hizmeti silmek istediğinizden emin misiniz?')) {
+        fetch(`/admin/api/services/${id}`, {
+            method: 'DELETE'
+        })
+        .then(response => response.json())
+        .then(data => {
+            if (data.ok) {
+                location.reload();
+            } else {
+                alert('Hata: ' + data.message);
+            }
+        })
+        .catch(error => {
+            console.error('Error:', error);
+            alert('Bir hata oluştu');
+        });
+    }
+}
+</script>

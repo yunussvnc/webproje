@@ -9,28 +9,26 @@
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap"
         rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <!-- AOS Animation Library -->
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
 </head>
 
-<body>
+<body data-aos-easing="ease" data-aos-duration="400" data-aos-delay="0">
     <!-- Header -->
     <header class="header">
         <div class="container">
-            <div class="header-top">
-                <div class="contact-info">
-                    <span><i class="fas fa-map-marker-alt"></i> bos adres</span>
-                    <span><i class="fas fa-phone"></i> 0553 639 59 46</span>
-                    <span><i class="fas fa-envelope"></i>bos</span>
-                </div>
-            </div>
 
             <nav class="navbar">
                 <div class="nav-brand">
                     <a href="index.html" aria-label="Logo">
-                        <img src="resimler\/logoo.jpg" alt="CEM AJANS" class="logo-img">
+                        <div class="logo-text">
+                            <span class="logo-main">cem</span>
+                            <span class="logo-sub">CEM AJANS</span>
+                        </div>
                     </a>
                 </div>
                 <div class="menu-toggle" aria-label="Menüyü Aç/Kapat">
-                    <span>Menü</span>
+                    <span></span>
                     <span></span>
                     <span></span>
                 </div>
@@ -51,7 +49,8 @@
                             <li><a href="Hizmetlerimiz/marka-danismanligi.html">Marka Danışmanlığı</a></li>
                             <li><a href="Hizmetlerimiz/sosyal-medya-yonetimi.html">Sosyal Medya Yönetimi</a></li>
                             <li><a href="Hizmetlerimiz/reklam-yonetimi.html">Reklam Yönetimi</a></li>
-                            <li><a href="Hizmetlerimiz/web-tasarim-ve-gelistirme.html">Web Tasarım ve Geliştirme</a></li>
+                            <li><a href="Hizmetlerimiz/web-tasarim-ve-gelistirme.html">Web Tasarım ve Geliştirme</a>
+                            </li>
                             <li><a href="Hizmetlerimiz/dijital-pazarlama.html">Dijital Pazarlama</a></li>
                             <li><a href="Hizmetlerimiz/grafik-tasarim.html">Grafik Tasarım</a></li>
                             <li><a href="Hizmetlerimiz/acik-hava-reklamlari.html">Açık Hava Reklamları</a></li>
@@ -68,12 +67,15 @@
     <!-- Hero Section -->
     <section class="hero" id="home">
         <div class="container">
-            <div class="hero-content">
-                <h1>Güçlü Firmaların Güçlü Reklam Ajansı</h1>
-                <p>"Başarıya giden yolda size rehberlik ediyoruz. Özgün düşünceyi ve stratejik yaklaşımı bir araya
+            <div class="hero-content" data-aos="fade-up" data-aos-duration="800" data-aos-delay="200">
+                <h1 data-aos="fade-up" data-aos-duration="600" data-aos-delay="300">Güçlü Firmaların Güçlü Reklam Ajansı
+                </h1>
+                <p data-aos="fade-up" data-aos-duration="600" data-aos-delay="500">"Başarıya giden yolda size rehberlik
+                    ediyoruz. Özgün düşünceyi ve stratejik yaklaşımı bir araya
                     getiren ekibimiz, markanızı bir adım öne taşımak için yanınızda. CEM ajansın öne çıkan reklam
                     çözümleriyle tanışın!"</p>
-                <a href="iletisim.html" class="cta-btn">Bize Ulaşın</a>
+                <a href="iletisim.html" class="cta-btn" data-aos="fade-up" data-aos-duration="600"
+                    data-aos-delay="700">Bize Ulaşın</a>
             </div>
         </div>
     </section>
@@ -81,11 +83,11 @@
     <!-- Services Section -->
     <section class="services section-full" id="services">
         <div class="container">
-            <div class="section-header">
+            <div class="section-header" data-aos="fade-up" data-aos-duration="600" data-aos-delay="200">
                 <h2>Başarınız İçin Sunduğumuz Harika Hizmetler</h2>
             </div>
             <div class="services-grid">
-                <div class="service-card">
+                <div class="service-card" data-aos="fade-up" data-aos-duration="600" data-aos-delay="100">
                     <div class="service-icon">
                         <i class="fas fa-lightbulb"></i>
                     </div>
@@ -94,7 +96,7 @@
                     <a href="Hizmetlerimiz/marka-danismanligi.html" class="service-link">Daha Fazla Bilgi</a>
                 </div>
 
-                <div class="service-card">
+                <div class="service-card" data-aos="fade-up" data-aos-duration="600" data-aos-delay="200">
                     <div class="service-icon">
                         <i class="fab fa-facebook"></i>
                     </div>
@@ -103,7 +105,7 @@
                     <a href="Hizmetlerimiz/sosyal-medya-yonetimi.html" class="service-link">Daha Fazla Bilgi</a>
                 </div>
 
-                <div class="service-card">
+                <div class="service-card" data-aos="fade-up" data-aos-duration="600" data-aos-delay="300">
                     <div class="service-icon">
                         <i class="fas fa-laptop-code"></i>
                     </div>
@@ -113,7 +115,7 @@
                     <a href="Hizmetlerimiz/web-tasarim-ve-gelistirme.html" class="service-link">Daha Fazla Bilgi</a>
                 </div>
 
-                <div class="service-card">
+                <div class="service-card" data-aos="fade-up" data-aos-duration="600" data-aos-delay="400">
                     <div class="service-icon">
                         <i class="fas fa-chart-line"></i>
                     </div>
@@ -123,7 +125,7 @@
                     <a href="Hizmetlerimiz/dijital-pazarlama.html" class="service-link">Daha Fazla Bilgi</a>
                 </div>
 
-                <div class="service-card">
+                <div class="service-card" data-aos="fade-up" data-aos-duration="600" data-aos-delay="500">
                     <div class="service-icon">
                         <i class="fas fa-palette"></i>
                     </div>
@@ -132,7 +134,7 @@
                     <a href="Hizmetlerimiz/grafik-tasarim.html" class="service-link">Daha Fazla Bilgi</a>
                 </div>
 
-                <div class="service-card">
+                <div class="service-card" data-aos="fade-up" data-aos-duration="600" data-aos-delay="600">
                     <div class="service-icon">
                         <i class="fas fa-billboard"></i>
                     </div>
@@ -147,22 +149,25 @@
     <!-- About Section -->
     <section class="about section-full">
         <div class="container">
-            <div class="about-content">
+            <div class="about-content" data-aos="fade-up" data-aos-duration="600" data-aos-delay="200">
                 <div class="about-text">
-                    <h2>Mükemmel Reklam Çözümleri ve Stratejileri Sunuyoruz</h2>
-                    <h4>Bu süre zarfında, mükemmel müşteri memnuniyeti konusunda bir itibar oluşturduk.</h4>
-                    <p>CEM Ajans olarak, her markanın kendine özgü bir hikayesi olduğuna inanıyoruz. Web sitenizin
+                    <h2 data-aos="fade-up" data-aos-duration="600" data-aos-delay="300">Mükemmel Reklam Çözümleri ve
+                        Stratejileri Sunuyoruz</h2>
+                    <h4 data-aos="fade-up" data-aos-duration="600" data-aos-delay="400">Bu süre zarfında, mükemmel
+                        müşteri memnuniyeti konusunda bir itibar oluşturduk.</h4>
+                    <p data-aos="fade-up" data-aos-duration="600" data-aos-delay="500">CEM Ajans olarak, her markanın
+                        kendine özgü bir hikayesi olduğuna inanıyoruz. Web sitenizin
                         görünümünden kampanyalarınızın içeriğine kadar neredeyse her şeyi sizin için özenle
                         hazırlıyoruz.</p>
 
-                    <div class="stats">
-                        <div class="stat-item">
+                    <div class="stats" data-aos="fade-up" data-aos-duration="600" data-aos-delay="600">
+                        <div class="stat-item" data-aos="fade-up" data-aos-duration="600" data-aos-delay="700">
                             <h3>Nitelikli</h3>
                             <p>Hizmetler</p>
                         </div>
-                        <div class="stat-item">
-                            <h3>Müşteriler İçin</h3>
-                            <p>Hızlı Destek</p>
+                        <div class="stat-item" data-aos="fade-up" data-aos-duration="600" data-aos-delay="800">
+                            <h3>Müşteri</h3>
+                            <p>Memnuniyeti</p>
                         </div>
                     </div>
                 </div>
@@ -173,26 +178,29 @@
     <!-- Process Section -->
     <section class="process process--v2 section-full">
         <div class="container">
-            <h2 class="process-title">İşletmenizi Nasıl Büyüteceğimize Dair Çalışma Sürecimiz</h2>
+            <h2 class="process-title" data-aos="fade-up" data-aos-duration="600" data-aos-delay="200">İşletmenizi Nasıl
+                Büyüteceğimize Dair Çalışma Sürecimiz</h2>
             <div class="process-flow">
-                <div class="process-item">
-                    <div class="process-illustration"><img src="resimler\/WhatsApp Görsel 2025-10-15 saat 14.36.30_3f3afd4c.jpg"
-                            alt="Planlama"></div>
+                <div class="process-item" data-aos="fade-up" data-aos-duration="600" data-aos-delay="300">
+                    <div class="process-illustration"><img
+                            src="resimler\/WhatsApp Görsel 2025-10-15 saat 14.36.30_3f3afd4c.jpg" alt="Planlama"></div>
                     <div class="process-dot">01</div>
                     <h3>Başlangıç & Planlama</h3>
                     <p>Markanızın hedeflerini anlıyor, stratejik bir yol haritası oluşturuyoruz.</p>
                 </div>
-                <div class="process-sep"></div>
-                <div class="process-item">
-                    <div class="process-illustration"><img src="resimler\/WhatsApp Görsel 2025-10-15 saat 14.36.37_9238670f.jpg"
-                            alt="Geliştirme"></div>
+                <div class="process-sep" data-aos="fade-up" data-aos-duration="600" data-aos-delay="350"></div>
+                <div class="process-item" data-aos="fade-up" data-aos-duration="600" data-aos-delay="400">
+                    <div class="process-illustration"><img
+                            src="resimler\/WhatsApp Görsel 2025-10-15 saat 14.36.37_9238670f.jpg" alt="Geliştirme">
+                    </div>
                     <div class="process-dot">02</div>
                     <h3>Uygulama & Geliştirme</h3>
                     <p>Yaratıcı fikirleri hayata geçiriyor, projelerinizi titizlikle geliştiriyoruz.</p>
                 </div>
-                <div class="process-sep"></div>
-                <div class="process-item">
-                    <div class="process-illustration"><img src="resimler\/WhatsApp Görsel 2025-10-15 saat 14.36.43_48fd8028.jpg"
+                <div class="process-sep" data-aos="fade-up" data-aos-duration="600" data-aos-delay="450"></div>
+                <div class="process-item" data-aos="fade-up" data-aos-duration="600" data-aos-delay="500">
+                    <div class="process-illustration"><img
+                            src="resimler\/WhatsApp Görsel 2025-10-15 saat 14.36.43_48fd8028.jpg"
                             alt="Test & Optimizasyon"></div>
                     <div class="process-dot">03</div>
                     <h3>Test & Optimizasyon</h3>
@@ -205,41 +213,41 @@
     <!-- Testimonials Section -->
     <section class="testimonials section-full" id="testimonials">
         <div class="container">
-            <h2>Müşteri Yorumları</h2>
+            <h2 data-aos="fade-up" data-aos-duration="600" data-aos-delay="200">Müşteri Yorumları</h2>
             <div class="testimonials-grid">
-                <div class="testimonial-card">
+                <div class="testimonial-card" data-aos="fade-up" data-aos-duration="600" data-aos-delay="300">
                     <div class="testimonial-content">
                         <p>"CEM Ajans ile çalışmak harika bir deneyimdi. Yaratıcı yaklaşımları ve profesyonel ekipleri
                             sayesinde projemizi tam istediğimiz gibi hayata geçirdiler. Hem tasarımlar hem de iletişim
                             kaliteleri mükemmeldi."</p>
                     </div>
                     <div class="testimonial-author">
-                        
-                        
+
+
                     </div>
                 </div>
 
-                <div class="testimonial-card">
+                <div class="testimonial-card" data-aos="fade-up" data-aos-duration="600" data-aos-delay="400">
                     <div class="testimonial-content">
                         <p>"Yıllardır birkaç farklı ajansla çalıştım, ancak CEM Ajans'ın sunduğu hizmet seviyesi
                             gerçekten bambaşka. Şirketim için yaptıkları işlerden aldığım geri dönüşler harika. Sadece
                             tasarım değil, stratejik yaklaşımları da üst düzey."</p>
                     </div>
                     <div class="testimonial-author">
-                        
-                        
+
+
                     </div>
                 </div>
 
-                <div class="testimonial-card">
+                <div class="testimonial-card" data-aos="fade-up" data-aos-duration="600" data-aos-delay="500">
                     <div class="testimonial-content">
                         <p>"CEM Ajans ile çalışmak harika bir deneyimdi. Yaratıcı yaklaşımları ve profesyonel ekipleri
                             sayesinde projemizi tam istediğimiz gibi hayata geçirdiler. Hem tasarımlar hem de iletişim
                             kaliteleri mükemmeldi."</p>
                     </div>
                     <div class="testimonial-author">
-                       
-                       
+
+
                     </div>
                 </div>
             </div>
@@ -249,19 +257,21 @@
     <!-- CTA Section -->
     <section class="cta-section section-full">
         <div class="container">
-            <div class="cta-content">
-                <h2>Birlikte Harika Bir Proje İnşa Edelim</h2>
-                <p>CEM Ajans olarak markanız için en iyi çözümleri sunmaya hazırız. Web sitenizin görünümünden
+            <div class="cta-content" data-aos="fade-up" data-aos-duration="600" data-aos-delay="200">
+                <h2 data-aos="fade-up" data-aos-duration="600" data-aos-delay="300">Birlikte Harika Bir Proje İnşa
+                    Edelim</h2>
+                <p data-aos="fade-up" data-aos-duration="600" data-aos-delay="400">CEM Ajans olarak markanız için en iyi
+                    çözümleri sunmaya hazırız. Web sitenizin görünümünden
                     kampanyalarınızın içeriğine kadar her detayı birlikte planlayabiliriz.</p>
 
-                <div class="contact-info-grid">
-                    <div class="contact-info-item">
+                <div class="contact-info-grid" data-aos="fade-up" data-aos-duration="600" data-aos-delay="500">
+                    <div class="contact-info-item" data-aos="fade-up" data-aos-duration="600" data-aos-delay="600">
                         <h4>Adres</h4>
-                        <p>müsteri adresi</p>
+                        <p>İstanbul, Türkiye</p>
                     </div>
-                    <div class="contact-info-item">
+                    <div class="contact-info-item" data-aos="fade-up" data-aos-duration="600" data-aos-delay="700">
                         <h4>İletişim</h4>
-                        <p>bos<br>bos</p>
+                        <p>info@cemajans.com<br>0553 639 59 46</p>
                         <span>Çalışma Saatleri: Pzt – Cmt: 09:00 – 18:00</span>
                     </div>
                 </div>
@@ -272,11 +282,13 @@
     <!-- Contact Form Section -->
     <section class="contact-form section-full" id="contact">
         <div class="container">
-            <h2>İletişim Formunu Doldurun</h2>
-            <p>İhtiyaçlarınıza uygun özel çözümler sunmak ve projelerinizi başarıyla sonuçlandırmak için buradayız.
+            <h2 data-aos="fade-up" data-aos-duration="600" data-aos-delay="200">İletişim Formunu Doldurun</h2>
+            <p data-aos="fade-up" data-aos-duration="600" data-aos-delay="300">İhtiyaçlarınıza uygun özel çözümler
+                sunmak ve projelerinizi başarıyla sonuçlandırmak için buradayız.
                 Bizimle iletişime geçin, hayallerinizi gerçeğe dönüştürelim!</p>
 
-            <form id="contact-form" class="contact-form-element">
+            <form id="contact-form" class="contact-form-element" data-aos="fade-up" data-aos-duration="600"
+                data-aos-delay="400">
                 <div class="form-row">
                     <input type="text" name="name" placeholder="Adınız" required>
                     <input type="email" name="email" placeholder="E-posta" required>
@@ -295,9 +307,10 @@
     <!-- Blog Section -->
     <section class="blog section-full" id="blog">
         <div class="container">
-            <h2>Reklam ve Pazarlama Üzerine Son Yazılar</h2>
+            <h2 data-aos="fade-up" data-aos-duration="600" data-aos-delay="200">Reklam ve Pazarlama Üzerine Son Yazılar
+            </h2>
             <div class="blog-grid">
-                <article class="blog-card">
+                <article class="blog-card" data-aos="fade-up" data-aos-duration="600" data-aos-delay="300">
                     <div class="blog-meta">
                         <span class="blog-category">Pazarlama</span>
                         <span class="blog-date">26 Haziran 2025</span>
@@ -306,7 +319,7 @@
                     <a href="#" class="blog-link">Daha Fazla Oku</a>
                 </article>
 
-                <article class="blog-card">
+                <article class="blog-card" data-aos="fade-up" data-aos-duration="600" data-aos-delay="400">
                     <div class="blog-meta">
                         <span class="blog-category">Strateji</span>
                         <span class="blog-date">25 Haziran 2025</span>
@@ -315,7 +328,7 @@
                     <a href="#" class="blog-link">Daha Fazla Oku</a>
                 </article>
 
-                <article class="blog-card">
+                <article class="blog-card" data-aos="fade-up" data-aos-duration="600" data-aos-delay="500">
                     <div class="blog-meta">
                         <span class="blog-category">Tasarım</span>
                         <span class="blog-date">24 Haziran 2025</span>
@@ -324,7 +337,7 @@
                     <a href="#" class="blog-link">Daha Fazla Oku</a>
                 </article>
             </div>
-            <div class="blog-cta">
+            <div class="blog-cta" data-aos="fade-up" data-aos-duration="600" data-aos-delay="600">
                 <a href="#" class="view-all-btn">Tüm Yazıları Gör</a>
             </div>
         </div>
@@ -386,10 +399,21 @@
     </a>
 
     <script>
-    // Backend URL ve portu güncelledik
-    window.API_BASE_URL = 'http://localhost:5000'; // Yerel geliştirme için
-    // window.API_BASE_URL = 'https://api.cemajans.com'; // Prod ortam için
-</script>
+        // Backend URL ve portu güncelledik
+        window.API_BASE_URL = 'http://localhost:5000'; // Yerel geliştirme için
+        // window.API_BASE_URL = 'https://api.cemajans.com'; // Prod ortam için
+    </script>
+    <!-- AOS Animation Library -->
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script>
+        // Initialize AOS
+        AOS.init({
+            duration: 600,
+            easing: 'ease',
+            once: true,
+            offset: 100
+        });
+    </script>
     <script src="script.js"></script>
     <script>
         (function () {

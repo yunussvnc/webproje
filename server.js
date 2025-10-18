@@ -1,20 +1,38 @@
-import express from 'express';
-import cors from 'cors';
-import dotenv from 'dotenv';
-import helmet from 'helmet';
-import rateLimit from 'express-rate-limit';
-import xss from 'xss';
-import nodemailer from 'nodemailer';
-import serverless from 'serverless-http';
-import Joi from 'joi';
+const express = require('express');
+const cors = require('cors');
+const dotenv = require('dotenv');
+const helmet = require('helmet');
+const rateLimit = require('express-rate-limit');
+const xss = require('xss');
+const nodemailer = require('nodemailer');
+const serverless = require('serverless-http');
+const Joi = require('joi');
+const path = require('path');
+
+// Admin imports
+const AdminController = require('./admin/controllers/AdminController');
+const ContactController = require('./admin/controllers/ContactController');
+const ServiceController = require('./admin/controllers/ServiceController');
+const Contact = require('./admin/models/Contact');
 
 // Load environment variables
 dotenv.config();
+
+// Get current directory
+const __dirname = path.dirname(__filename);
 
 const app = express();
 
 // Middlewares
 app.use(helmet());
+
+// Static files
+app.use(express.static(path.join(__dirname)));
+app.use('/admin', express.static(path.join(__dirname, 'admin')));
+
+// Body parsing
+app.use(express.json());
+app.use(express.urlencoded({ extended: true }));
 
 // CORS ayarı (daha fazla günlükleme ve 'null' origin desteği ekledik)
 const allowedOrigins = process.env.CORS_ORIGINS ? process.env.CORS_ORIGINS.split(',') : null;
@@ -114,6 +132,15 @@ app.post('/api/contact', contactLimiter, async (req, res) => {
         };
 
         await transporter.sendMail(mailOptions);
+
+        // Save to database
+        Contact.save({
+            name,
+            email,
+            phone,
+            message
+        });
+
         return res.json({ success: true });
     } catch (err) {
         console.error('Mail gönderme hatası:', err);
@@ -124,12 +151,39 @@ app.post('/api/contact', contactLimiter, async (req, res) => {
 // Health endpoint
 app.get('/api/health', (req, res) => res.json({ ok: true }));
 
+// Admin Routes
+app.get('/admin', AdminController.dashboard);
+app.get('/admin/contacts', AdminController.contacts);
+app.get('/admin/contacts/:id', AdminController.contactDetail);
+app.get('/admin/services', AdminController.services);
+app.get('/admin/services/new', AdminController.serviceForm);
+app.get('/admin/services/:id/edit', AdminController.serviceForm);
+
+// Admin API Routes
+app.post('/admin/api/contacts', ContactController.create);
+app.get('/admin/api/contacts', ContactController.getAll);
+app.get('/admin/api/contacts/:id', ContactController.getById);
+app.post('/admin/api/contacts/:id/status', ContactController.updateStatus);
+app.post('/admin/api/contacts/mark-read', ContactController.markAsRead);
+app.delete('/admin/api/contacts/:id', ContactController.delete);
+app.get('/admin/api/contacts/stats', ContactController.getStats);
+
+app.get('/admin/api/services', ServiceController.getAll);
+app.get('/admin/api/services/:id', ServiceController.getById);
+app.post('/admin/api/services', ServiceController.create);
+app.put('/admin/api/services/:id', ServiceController.update);
+app.post('/admin/api/services/:id/toggle-status', ServiceController.toggleStatus);
+app.post('/admin/api/services/reorder', ServiceController.reorder);
+app.delete('/admin/api/services/:id', ServiceController.delete);
+
 // Local server
 const PORT = process.env.PORT || 5000;
 if (process.env.NODE_ENV !== 'production' && process.argv[1] && process.argv[1].endsWith('server.js')) {
-    app.listen(PORT, () => console.log(`Server listening on port ${PORT}`));
+    app.listen(PORT, () => {
+        console.log(`Mail API çalışıyor: http://localhost:${PORT}`);
+        console.log(`Admin panel: http://localhost:${PORT}/admin`);
+    });
 }
 
 // Serverless export
-export const handler = serverless(app);
-export default handler;
+module.exports = serverless(app);

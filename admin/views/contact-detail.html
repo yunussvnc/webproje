@@ -1,0 +1,109 @@
+<div class="contact-detail">
+    <div class="detail-header">
+        <a href="/admin/contacts" class="back-btn">
+            <i class="fas fa-arrow-left"></i>
+            Geri Dön
+        </a>
+        <h2>İletişim Detayı</h2>
+    </div>
+
+    <div class="contact-info">
+        <div class="info-section">
+            <h3>Kişi Bilgileri</h3>
+            <div class="info-grid">
+                <div class="info-item">
+                    <label>Ad Soyad:</label>
+                    <span>{{contact.name}}</span>
+                </div>
+                <div class="info-item">
+                    <label>E-posta:</label>
+                    <span>{{contact.email}}</span>
+                </div>
+                <div class="info-item">
+                    <label>Telefon:</label>
+                    <span>{{contact.phone}}</span>
+                </div>
+                <div class="info-item">
+                    <label>Durum:</label>
+                    <span class="status-badge status-{{contact.status}}">{{contact.status}}</span>
+                </div>
+                <div class="info-item">
+                    <label>Gönderim Tarihi:</label>
+                    <span>{{contact.createdAt}}</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="message-section">
+            <h3>Mesaj</h3>
+            <div class="message-content">
+                {{contact.message}}
+            </div>
+        </div>
+    </div>
+
+    <div class="contact-actions">
+        <div class="status-actions">
+            <h4>Durum Değiştir:</h4>
+            <div class="status-buttons">
+                <button class="btn btn-sm {{contact.status === 'new' ? 'btn-primary' : 'btn-outline'}}" 
+                        onclick="updateStatus('{{contact.id}}', 'new')">Yeni</button>
+                <button class="btn btn-sm {{contact.status === 'read' ? 'btn-primary' : 'btn-outline'}}" 
+                        onclick="updateStatus('{{contact.id}}', 'read')">Okundu</button>
+                <button class="btn btn-sm {{contact.status === 'replied' ? 'btn-primary' : 'btn-outline'}}" 
+                        onclick="updateStatus('{{contact.id}}', 'replied')">Yanıtlandı</button>
+            </div>
+        </div>
+
+        <div class="danger-actions">
+            <button class="btn btn-danger" onclick="deleteContact('{{contact.id}}')">
+                <i class="fas fa-trash"></i>
+                Mesajı Sil
+            </button>
+        </div>
+    </div>
+</div>
+
+<script>
+function updateStatus(id, status) {
+    fetch(`/admin/api/contacts/${id}/status`, {
+        method: 'POST',
+        headers: {
+            'Content-Type': 'application/json'
+        },
+        body: JSON.stringify({ status: status })
+    })
+    .then(response => response.json())
+    .then(data => {
+        if (data.ok) {
+            location.reload();
+        } else {
+            alert('Hata: ' + data.message);
+        }
+    })
+    .catch(error => {
+        console.error('Error:', error);
+        alert('Bir hata oluştu');
+    });
+}
+
+function deleteContact(id) {
+    if (confirm('Bu mesajı silmek istediğinizden emin misiniz?')) {
+        fetch(`/admin/api/contacts/${id}`, {
+            method: 'DELETE'
+        })
+        .then(response => response.json())
+        .then(data => {
+            if (data.ok) {
+                window.location.href = '/admin/contacts';
+            } else {
+                alert('Hata: ' + data.message);
+            }
+        })
+        .catch(error => {
+            console.error('Error:', error);
+            alert('Bir hata oluştu');
+        });
+    }
+}
+</script>

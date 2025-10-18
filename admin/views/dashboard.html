@@ -1,0 +1,60 @@
+<div class="dashboard">
+    <div class="stats-grid">
+        <div class="stat-card">
+            <div class="stat-icon">
+                <i class="fas fa-envelope"></i>
+            </div>
+            <div class="stat-content">
+                <h3>{{stats.total}}</h3>
+                <p>Toplam Mesaj</p>
+            </div>
+        </div>
+        <div class="stat-card">
+            <div class="stat-icon new">
+                <i class="fas fa-plus-circle"></i>
+            </div>
+            <div class="stat-content">
+                <h3>{{stats.new}}</h3>
+                <p>Yeni Mesajlar</p>
+            </div>
+        </div>
+        <div class="stat-card">
+            <div class="stat-icon read">
+                <i class="fas fa-eye"></i>
+            </div>
+            <div class="stat-content">
+                <h3>{{stats.read}}</h3>
+                <p>Okunan Mesajlar</p>
+            </div>
+        </div>
+        <div class="stat-card">
+            <div class="stat-icon replied">
+                <i class="fas fa-reply"></i>
+            </div>
+            <div class="stat-content">
+                <h3>{{stats.replied}}</h3>
+                <p>Yanıtlanan Mesajlar</p>
+            </div>
+        </div>
+    </div>
+
+    <div class="dashboard-content">
+        <div class="recent-contacts">
+            <h2>Son Mesajlar</h2>
+            <div class="contacts-list">
+                {{#each recentContacts}}
+                <div class="contact-item">
+                    <div class="contact-info">
+                        <h4>{{name}}</h4>
+                        <p>{{email}}</p>
+                        <span class="contact-date">{{createdAt}}</span>
+                    </div>
+                    <div class="contact-status">
+                        <span class="status-badge status-{{status}}">{{status}}</span>
+                    </div>
+                </div>
+                {{/each}}
+            </div>
+        </div>
+    </div>
+</div>

@@ -129,7 +129,10 @@ body {
 }
 
 /* When jumping to anchors, offset by header height (works for most headings/sections) */
-section, .section-full, h2, h3 {
+section,
+.section-full,
+h2,
+h3 {
     scroll-margin-top: calc(var(--header-height) + 20px);
 }
 
@@ -153,15 +156,7 @@ section, .section-full, h2, h3 {
     z-index: 1000;
 }
 
-.header-top {
-    background: #1a1a1a;
-    color: #fff;
-    padding: 10px 0;
-    display: none;
-    /* Geçici olarak gizlendi */
-    justify-content: space-between;
-    align-items: center;
-}
+/* Header top removed for cleaner mobile design */
 
 .contact-info span {
     margin-right: 30px;
@@ -195,16 +190,28 @@ section, .section-full, h2, h3 {
     background: #fff;
 }
 
-/* Logo image - larger across site; use !important to override inline height attributes in HTML */
-.logo-img {
-    height: 100px !important;
-    width: auto !important;
-    display: block;
+/* Logo text styling - referans siteye uygun */
+.logo-text {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
 }
 
-.nav-brand img {
-    height: 100px !important;
-    width: auto !important;
+.logo-main {
+    font-size: 2.5rem;
+    font-weight: 800;
+    color: #007bff;
+    line-height: 1;
+    text-transform: lowercase;
+}
+
+.logo-sub {
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: #1a1a1a;
+    line-height: 1;
+    margin-top: -2px;
+    letter-spacing: 1px;
 }
 
 /* Responsive: reduce logo (and header height) on small screens to avoid layout issues */
@@ -213,15 +220,18 @@ section, .section-full, h2, h3 {
         --header-height: 80px;
     }
 
-    .logo-img,
-    .nav-brand img {
-        height: 64px !important;
-        width: auto !important;
+    .logo-main {
+        font-size: 2rem;
+    }
+
+    .logo-sub {
+        font-size: 0.8rem;
     }
 
     .header {
         padding: 0 8px;
     }
+
     .navbar {
         display: flex;
         justify-content: space-between;
@@ -231,101 +241,123 @@ section, .section-full, h2, h3 {
         align-items: flex-start;
         /* padding: 10px 0 0 0; */
     }
+
     .nav-brand {
         margin-bottom: 8px;
     }
+
     .nav-menu {
         list-style: none;
-        display: flex; /* Masaüstünde yan yana durması için */
+        display: flex;
+        /* Masaüstünde yan yana durması için */
         margin: 0;
         padding: 0;
     }
+
     /* Hamburger Menü Butonu (Varsayılan olarak gizli) */
-.menu-toggle {
-    display: none; /* Masaüstünde gizle */
-    flex-direction: column;
-    cursor: pointer;
-}
-
-.bar {
-    width: 25px;
-    height: 3px;
-    margin: 4px 0;
-    background-color: #333; /* Rengini kendi tasarımınıza göre ayarlayın */
-    transition: all 0.3s ease-in-out;
-}
-
-/* Küçük Ekranlar İçin (@media sorgusu) */
-@media (max-width: 768px) {
-    /* Hamburger Butonunu Göster */
     .menu-toggle {
-        display: flex;
-        order: 2; /* Nav-brand ve Teklif Al butonu arasına konumlandırabilirsiniz */
+        display: none;
+        /* Masaüstünde gizle */
+        flex-direction: column;
+        cursor: pointer;
     }
 
-    /* Navbar'daki elemanların düzeni (gerekirse) */
-    .navbar {
-        flex-wrap: wrap; /* Eğer elemanlar sığmazsa alt satıra geçsin */
+    .bar {
+        width: 25px;
+        height: 3px;
+        margin: 4px 0;
+        background-color: #333;
+        /* Rengini kendi tasarımınıza göre ayarlayın */
+        transition: all 0.3s ease-in-out;
     }
 
-    /* Ana Menüyü Varsayılan Olarak Gizle */
-    .nav-menu {
-        display: none; /* Menüyü gizle */
-        flex-direction: column; /* Menü elemanlarını alt alta sırala */
-        width: 100%; /* Tüm genişliği kapla */
-        order: 3; /* Navbar'ın en altına konumlandır */
-        text-align: center;
-        background-color: #f8f8f8; /* Açılır menü arka plan rengi */
-        transition: transform 0.3s ease-out;
+    /* Küçük Ekranlar İçin (@media sorgusu) */
+    @media (max-width: 768px) {
+
+        /* Hamburger Butonunu Göster */
+        .menu-toggle {
+            display: flex;
+            order: 2;
+            /* Nav-brand ve Teklif Al butonu arasına konumlandırabilirsiniz */
+        }
+
+        /* Navbar'daki elemanların düzeni (gerekirse) */
+        .navbar {
+            flex-wrap: wrap;
+            /* Eğer elemanlar sığmazsa alt satıra geçsin */
+        }
+
+        /* Ana Menüyü Varsayılan Olarak Gizle */
+        .nav-menu {
+            display: none;
+            /* Menüyü gizle */
+            flex-direction: column;
+            /* Menü elemanlarını alt alta sırala */
+            width: 100%;
+            /* Tüm genişliği kapla */
+            order: 3;
+            /* Navbar'ın en altına konumlandır */
+            text-align: center;
+            background-color: #f8f8f8;
+            /* Açılır menü arka plan rengi */
+            transition: transform 0.3s ease-out;
+        }
+
+        /* Menü Açıkken Görünür Yap */
+        .nav-menu.active {
+            display: flex;
+        }
+
+        /* Menü Öğeleri */
+        .nav-menu li {
+            padding: 15px 0;
+            border-top: 1px solid #eee;
+        }
+
+        /* Dropdown Menüyü Mobil İçin Alt Alta Ayarla */
+        .nav-menu .dropdown-menu {
+            position: static;
+            /* Pozisyonu sabitle, mobil akışa uysun */
+            background-color: #eee;
+            width: 100%;
+            margin-top: 10px;
+            padding-bottom: 10px;
+            display: none;
+            /* Mobil Dropdown'u varsayılan olarak gizle */
+        }
+
+        /* Dropdown açık sınıfı (JS ile eklenecek) */
+        .nav-menu .dropdown.open .dropdown-menu {
+            display: block;
+        }
+
+        /* Teklif Al Butonunu düzenleme */
+        .quote-btn {
+            order: 1;
+            /* Konumunu ayarlayın */
+        }
     }
 
-    /* Menü Açıkken Görünür Yap */
-    .nav-menu.active {
-        display: flex;
-    }
-
-    /* Menü Öğeleri */
-    .nav-menu li {
-        padding: 15px 0;
-        border-top: 1px solid #eee;
-    }
-
-    /* Dropdown Menüyü Mobil İçin Alt Alta Ayarla */
-    .nav-menu .dropdown-menu {
-        position: static; /* Pozisyonu sabitle, mobil akışa uysun */
-        background-color: #eee;
-        width: 100%;
-        margin-top: 10px;
-        padding-bottom: 10px;
-        display: none; /* Mobil Dropdown'u varsayılan olarak gizle */
-    }
-
-    /* Dropdown açık sınıfı (JS ile eklenecek) */
-    .nav-menu .dropdown.open .dropdown-menu {
-        display: block;
-    }
-
-    /* Teklif Al Butonunu düzenleme */
-    .quote-btn {
-        order: 1; /* Konumunu ayarlayın */
-    }
-}
     .quote-btn {
         margin-top: 10px;
         width: 100%;
         padding: 12px 0;
     }
+
     .hero {
         padding: 80px 0 40px;
     }
+
     .hero h1 {
         font-size: 2.1rem;
         margin-bottom: 18px;
     }
+
     .hero p {
         font-size: 1rem;
         margin-bottom: 24px;
     }
+
     .services,
     .about,
     .process,
@@ -334,29 +366,35 @@ section, .section-full, h2, h3 {
     .blog {
         padding: 40px 0;
     }
+
     .service-hero-grid {
         grid-template-columns: 1fr;
         gap: 18px;
     }
+
     .service-side {
         flex-direction: column;
         gap: 6px;
         margin-bottom: 12px;
     }
+
     .side-link {
         padding: 10px 12px;
         font-size: 1rem;
     }
+
     .service-hero-img {
         max-width: 100%;
         border-radius: 8px;
     }
+
     .service-card,
     .testimonial-card,
     .blog-card {
         padding: 18px 10px;
         font-size: 0.98rem;
     }
+
     .section-header h2,
     .about h2,
     .process h2,
@@ -366,19 +404,24 @@ section, .section-full, h2, h3 {
         font-size: 1.5rem;
         margin-bottom: 12px;
     }
+
     .footer {
         padding: 30px 0 10px;
     }
+
     .footer-content {
         gap: 18px;
     }
+
     .footer-section h3 {
         font-size: 1.1rem;
         margin-bottom: 10px;
     }
+
     .footer-bottom {
         padding-top: 10px;
     }
+
     .footer-bottom p {
         font-size: 0.8rem;
     }
@@ -536,7 +579,7 @@ section, .section-full, h2, h3 {
 /* Services Section */
 .services {
     /* reduced spacing between hero and services */
-    padding: 60px 0;
+    padding: 30px 0;
     background: #f8f9fa;
 }
 
@@ -560,20 +603,21 @@ section, .section-full, h2, h3 {
 
 .services-grid {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
-    gap: 24px;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 20px;
 }
 
 .service-card {
     background: #fff;
-    /* slightly smaller card padding to reduce vertical footprint */
-    padding: 30px 24px;
-    border-radius: 15px;
+    /* referans siteyle uyumlu padding */
+    padding: 28px 22px;
+    border-radius: 12px;
     text-align: center;
-    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.08);
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.08);
     transition: all 0.3s;
     position: relative;
-    z-index: 3; /* ensure cards appear above hero when scrolling */
+    z-index: 3;
+    /* ensure cards appear above hero when scrolling */
     overflow: hidden;
 }
 
@@ -598,40 +642,49 @@ section, .section-full, h2, h3 {
 }
 
 .service-icon {
-    width: 80px;
-    height: 80px;
+    width: 72px;
+    height: 72px;
     background: linear-gradient(135deg, #007bff, #0056b3);
     border-radius: 50%;
     display: flex;
     align-items: center;
     justify-content: center;
-    margin: 0 auto 25px;
+    margin: 0 auto 22px;
     color: #fff;
-    font-size: 2rem;
+    font-size: 1.8rem;
 }
 
 .service-card h3 {
-    font-size: 1.5rem;
+    font-size: 1.4rem;
     font-weight: 700;
-    margin-bottom: 20px;
+    margin-bottom: 18px;
     color: #1a1a1a;
+    line-height: 1.3;
 }
 
 .service-card p {
     color: #666;
-    margin-bottom: 25px;
-    line-height: 1.7;
+    margin-bottom: 22px;
+    line-height: 1.6;
+    font-size: 0.95rem;
 }
 
 .service-link {
     color: #007bff;
     text-decoration: none;
     font-weight: 600;
-    transition: color 0.3s;
+    transition: all 0.3s ease;
+    display: inline-block;
+    padding: 10px 20px;
+    border-radius: 25px;
+    background: transparent;
+    border: 2px solid #007bff;
 }
 
 .service-link:hover {
-    color: #0056b3;
+    background: #007bff;
+    color: white;
+    transform: translateY(-2px);
 }
 
 /* About Section */
@@ -1163,12 +1216,19 @@ section, .section-full, h2, h3 {
 
 /* Responsive Design */
 @media (max-width: 768px) {
-    .header-top {
-        display: none;
-    }
+    /* Header top already removed */
 
     .menu-toggle {
         display: flex;
+    }
+
+    /* Mobile logo styling */
+    .logo-main {
+        font-size: 1.8rem;
+    }
+
+    .logo-sub {
+        font-size: 0.75rem;
     }
 
     .nav-menu {
@@ -1225,6 +1285,117 @@ section, .section-full, h2, h3 {
     .contact-info-grid {
         grid-template-columns: 1fr;
     }
+
+    /* Process section mobile fixes */
+    .process {
+        padding: 60px 0;
+    }
+
+    .process h2,
+    .process--v2 .process-title {
+        font-size: 1.8rem;
+        margin-bottom: 60px;
+        line-height: 1.3;
+        padding: 0 20px;
+        display: block !important;
+        visibility: visible !important;
+        opacity: 1 !important;
+        position: relative;
+        z-index: 10;
+    }
+
+    .process-illustration img {
+        width: 150px;
+        height: 150px;
+        object-fit: cover;
+        border-radius: 50%;
+        border: 4px solid #fff;
+        box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
+    }
+
+    /* Service cards mobile fixes - ince uzun tasarım */
+    .services-grid {
+        grid-template-columns: 1fr;
+        gap: 8px;
+        padding: 0 15px;
+        max-width: 100%;
+    }
+
+    .service-card {
+        padding: 12px 16px;
+        margin: 0 auto;
+        max-width: 100%;
+        width: 100%;
+        box-sizing: border-box;
+        border-radius: 8px;
+        display: flex;
+        align-items: center;
+        min-height: 60px;
+    }
+
+    .service-icon {
+        width: 40px;
+        height: 40px;
+        font-size: 1.2rem;
+        margin: 0 12px 0 0;
+        flex-shrink: 0;
+    }
+
+    .service-card h3 {
+        font-size: 1rem;
+        margin-bottom: 4px;
+        line-height: 1.2;
+        font-weight: 700;
+        flex: 1;
+    }
+
+    .service-card p {
+        font-size: 0.8rem;
+        line-height: 1.3;
+        margin-bottom: 0;
+        color: #666;
+        display: none;
+        /* Mobile'da açıklamayı gizle */
+    }
+
+    .service-link {
+        padding: 6px 12px;
+        font-size: 0.8rem;
+        display: inline-block;
+        border-radius: 15px;
+        background: #007bff;
+        color: white;
+        text-decoration: none;
+        transition: all 0.3s ease;
+        font-weight: 600;
+        flex-shrink: 0;
+    }
+
+    .service-link:hover {
+        background: #0056b3;
+        transform: translateY(-1px);
+    }
+
+    /* Services section mobile - ince uzun tasarım için */
+    .services {
+        padding: 15px 0;
+    }
+
+    /* About section mobile fixes */
+    .about {
+        padding: 60px 0;
+        margin-top: 20px;
+    }
+
+    .about h2 {
+        font-size: 1.8rem;
+        margin-bottom: 30px;
+    }
+
+    .about p {
+        font-size: 0.95rem;
+        line-height: 1.6;
+    }
 }
 
 @media (max-width: 480px) {
@@ -1249,17 +1420,125 @@ section, .section-full, h2, h3 {
         font-size: 2rem;
     }
 
+    /* Process section mobile fixes for smaller screens */
+    .process h2,
+    .process--v2 .process-title {
+        font-size: 1.4rem;
+        margin-bottom: 50px;
+        line-height: 1.2;
+        padding: 0 15px;
+        display: block !important;
+        visibility: visible !important;
+        opacity: 1 !important;
+        position: relative;
+        z-index: 10;
+    }
+
+    .process-illustration img {
+        width: 120px;
+        height: 120px;
+        object-fit: cover;
+        border-radius: 50%;
+        border: 3px solid #fff;
+        box-shadow: 0 6px 20px rgba(0, 0, 0, 0.15);
+    }
+
+    /* Service cards mobile fixes for smaller screens - ince uzun tasarım */
+    .services-grid {
+        gap: 6px;
+        padding: 0 12px;
+        max-width: 100%;
+    }
+
+    .service-card {
+        padding: 10px 14px;
+        margin: 0 auto;
+        max-width: 100%;
+        width: 100%;
+        box-sizing: border-box;
+        border-radius: 6px;
+        display: flex;
+        align-items: center;
+        min-height: 50px;
+    }
+
+    .service-icon {
+        width: 36px;
+        height: 36px;
+        font-size: 1.1rem;
+        margin: 0 10px 0 0;
+        flex-shrink: 0;
+    }
+
+    .service-card h3 {
+        font-size: 0.9rem;
+        margin-bottom: 2px;
+        line-height: 1.2;
+        font-weight: 700;
+        flex: 1;
+    }
+
+    .service-card p {
+        font-size: 0.75rem;
+        line-height: 1.3;
+        margin-bottom: 0;
+        color: #666;
+        display: none;
+        /* Mobile'da açıklamayı gizle */
+    }
+
+    .service-link {
+        padding: 5px 10px;
+        font-size: 0.75rem;
+        display: inline-block;
+        border-radius: 12px;
+        background: #007bff;
+        color: white;
+        text-decoration: none;
+        transition: all 0.3s ease;
+        font-weight: 600;
+        flex-shrink: 0;
+    }
+
+    .service-link:hover {
+        background: #0056b3;
+        transform: translateY(-1px);
+    }
+
+    /* Services section mobile for smaller screens */
+    .services {
+        padding: 12px 0;
+    }
+
+    /* About section mobile fixes for smaller screens */
+    .about {
+        padding: 50px 0;
+        margin-top: 15px;
+    }
+
+    .about h2 {
+        font-size: 1.6rem;
+        margin-bottom: 25px;
+    }
+
+    .about p {
+        font-size: 0.9rem;
+        line-height: 1.5;
+    }
+
 
     /* Polished placeholder style for testimonial cards */
     .testimonial-card {
-        min-height: 160px; /* ensures a consistent box size */
+        min-height: 160px;
+        /* ensures a consistent box size */
         display: flex;
         align-items: center;
         justify-content: center;
     }
 
     .testimonial-card .coming-soon {
-        color: #6b7280; /* muted color */
+        color: #6b7280;
+        /* muted color */
         font-style: italic;
         font-size: 1.05rem;
         text-align: center;
@@ -1281,6 +1560,119 @@ section, .section-full, h2, h3 {
     .contact-form,
     .blog {
         padding: 60px 0;
+    }
+}
+
+/* Extra small screens (iPhone 14 Pro Max and smaller) */
+@media (max-width: 430px) {
+    .container {
+        padding: 0 12px;
+    }
+
+    /* Process section for very small screens */
+    .process h2,
+    .process--v2 .process-title {
+        font-size: 1.2rem;
+        margin-bottom: 40px;
+        padding: 0 10px;
+    }
+
+    .process-illustration img {
+        width: 100px;
+        height: 100px;
+    }
+
+    /* Service cards for very small screens - ince uzun tasarım */
+    .services-grid {
+        gap: 5px;
+        padding: 0 10px;
+        max-width: 100%;
+    }
+
+    .service-card {
+        padding: 8px 12px;
+        margin: 0 auto;
+        max-width: 100%;
+        width: 100%;
+        box-sizing: border-box;
+        border-radius: 5px;
+        display: flex;
+        align-items: center;
+        min-height: 45px;
+    }
+
+    .service-icon {
+        width: 32px;
+        height: 32px;
+        font-size: 1rem;
+        margin: 0 8px 0 0;
+        flex-shrink: 0;
+    }
+
+    .service-card h3 {
+        font-size: 0.85rem;
+        margin-bottom: 0;
+        line-height: 1.2;
+        font-weight: 700;
+        flex: 1;
+    }
+
+    .service-card p {
+        font-size: 0.7rem;
+        line-height: 1.3;
+        margin-bottom: 0;
+        color: #666;
+        display: none;
+        /* Mobile'da açıklamayı gizle */
+    }
+
+    .service-link {
+        padding: 4px 8px;
+        font-size: 0.7rem;
+        display: inline-block;
+        border-radius: 10px;
+        background: #007bff;
+        color: white;
+        text-decoration: none;
+        transition: all 0.3s ease;
+        font-weight: 600;
+        flex-shrink: 0;
+    }
+
+    .service-link:hover {
+        background: #0056b3;
+        transform: translateY(-1px);
+    }
+
+    /* Services section for very small screens */
+    .services {
+        padding: 10px 0;
+    }
+
+    /* About section for very small screens */
+    .about {
+        margin-top: 10px;
+    }
+
+    .about h2 {
+        font-size: 1.4rem;
+        margin-bottom: 20px;
+    }
+
+    .about p {
+        font-size: 0.85rem;
+        line-height: 1.4;
+    }
+
+    /* Hero section for very small screens */
+    .hero h1 {
+        font-size: 1.8rem;
+        line-height: 1.2;
+    }
+
+    .hero p {
+        font-size: 0.9rem;
+        line-height: 1.4;
     }
 }
 
@@ -1375,6 +1767,7 @@ html {
 }
 
 @media (max-width: 480px) {
+
     /* shrink floating WhatsApp button so it doesn't obscure content on small screens */
     .whatsapp-float {
         width: 48px;
@@ -1382,6 +1775,7 @@ html {
         right: 12px;
         bottom: 12px;
     }
+
     .whatsapp-float i {
         font-size: 22px;
     }
@@ -1393,17 +1787,20 @@ html {
         --header-height: 76px;
     }
 
-    /* smaller logo so header isn't too tall */
-    .logo-img,
-    .nav-brand img {
-        height: 56px !important;
-        width: auto !important;
+    /* smaller logo for very small screens */
+    .logo-main {
+        font-size: 1.6rem;
+    }
+
+    .logo-sub {
+        font-size: 0.7rem;
     }
 
     /* make header compact and ensure menu opens under header */
     .header {
         padding: 6px 10px;
     }
+
     .navbar {
         padding: 8px 0;
         align-items: center;
@@ -1419,10 +1816,12 @@ html {
     .hero {
         padding: 64px 0 28px;
     }
+
     .hero h1 {
         font-size: 1.9rem;
         line-height: 1.15;
     }
+
     .hero p {
         font-size: 0.98rem;
     }
@@ -1437,6 +1836,7 @@ html {
     .blog-grid {
         gap: 12px;
     }
+
     .service-card,
     .testimonial-card,
     .blog-card {
@@ -1455,6 +1855,7 @@ html {
         right: 10px;
         bottom: 10px;
     }
+
     .whatsapp-float i {
         font-size: 20px;
     }
@@ -1468,7 +1869,7 @@ html {
 }
 
 /* Ensure dropdown submenu is visible when JS toggles .open (useful for mobile) */
-.nav-menu .dropdown.open > .dropdown-menu {
+.nav-menu .dropdown.open>.dropdown-menu {
     display: block !important;
     visibility: visible !important;
     opacity: 1 !important;
@@ -1476,6 +1877,6 @@ html {
 }
 
 /* Slight spacing to avoid submenu overlapping header on mobile */
-.nav-menu .dropdown.open > .dropdown-menu {
+.nav-menu .dropdown.open>.dropdown-menu {
     margin-top: 6px;
 }

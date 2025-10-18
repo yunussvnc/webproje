@@ -1,0 +1,95 @@
+<div class="service-form">
+    <div class="form-header">
+        <a href="/admin/services" class="back-btn">
+            <i class="fas fa-arrow-left"></i>
+            Geri Dön
+        </a>
+        <h2>{{#if isEdit}}Hizmet Düzenle{{else}}Yeni Hizmet{{/if}}</h2>
+    </div>
+
+    <form id="serviceForm" class="form">
+        <div class="form-group">
+            <label for="title">Hizmet Başlığı *</label>
+            <input type="text" id="title" name="title" value="{{service.title}}" required>
+        </div>
+
+        <div class="form-group">
+            <label for="shortDescription">Kısa Açıklama</label>
+            <input type="text" id="shortDescription" name="shortDescription" value="{{service.shortDescription}}">
+        </div>
+
+        <div class="form-group">
+            <label for="description">Detaylı Açıklama *</label>
+            <textarea id="description" name="description" rows="4" required>{{service.description}}</textarea>
+        </div>
+
+        <div class="form-row">
+            <div class="form-group">
+                <label for="icon">İkon (Font Awesome)</label>
+                <input type="text" id="icon" name="icon" value="{{service.icon}}" placeholder="fas fa-star">
+            </div>
+            <div class="form-group">
+                <label for="image">Resim URL</label>
+                <input type="text" id="image" name="image" value="{{service.image}}">
+            </div>
+        </div>
+
+        <div class="form-group">
+            <label for="features">Özellikler (Her satıra bir özellik)</label>
+            <textarea id="features" name="features" rows="4" placeholder="Marka Kimliği Analizi&#10;Stratejik Yol Haritası&#10;Bütünsel Marka Tasarımı">{{#each service.features}}{{this}}&#10;{{/each}}</textarea>
+        </div>
+
+        <div class="form-group">
+            <label for="order">Sıra</label>
+            <input type="number" id="order" name="order" value="{{service.order}}" min="1">
+        </div>
+
+        <div class="form-actions">
+            <button type="submit" class="btn btn-primary">
+                <i class="fas fa-save"></i>
+                {{#if isEdit}}Güncelle{{else}}Oluştur{{/if}}
+            </button>
+            <a href="/admin/services" class="btn btn-secondary">İptal</a>
+        </div>
+    </form>
+</div>
+
+<script>
+document.getElementById('serviceForm').addEventListener('submit', function(e) {
+    e.preventDefault();
+    
+    const formData = new FormData(this);
+    const data = Object.fromEntries(formData);
+    
+    // Convert features textarea to array
+    if (data.features) {
+        data.features = data.features.split('\n').filter(feature => feature.trim() !== '');
+    }
+    
+    // Convert order to number
+    data.order = parseInt(data.order) || 1;
+    
+    const url = {{#if isEdit}}`/admin/api/services/{{service.id}}`{{else}}'/admin/api/services'{{/if}};
+    const method = {{#if isEdit}}'PUT'{{else}}'POST'{{/if}};
+    
+    fetch(url, {
+        method: method,
+        headers: {
+            'Content-Type': 'application/json'
+        },
+        body: JSON.stringify(data)
+    })
+    .then(response => response.json())
+    .then(data => {
+        if (data.ok) {
+            window.location.href = '/admin/services';
+        } else {
+            alert('Hata: ' + data.message);
+        }
+    })
+    .catch(error => {
+        console.error('Error:', error);
+        alert('Bir hata oluştu');
+    });
+});
+</script>

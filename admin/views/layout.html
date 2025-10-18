@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{title}} - CEM AJANS Admin</title>
+    <link rel="stylesheet" href="/admin/styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+    <div class="admin-container">
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <h2>CEM AJANS</h2>
+                <p>Admin Panel</p>
+            </div>
+            <nav class="sidebar-nav">
+                <ul>
+                    <li class="{{activeMenu === 'dashboard' ? 'active' : ''}}">
+                        <a href="/admin">
+                            <i class="fas fa-tachometer-alt"></i>
+                            <span>Dashboard</span>
+                        </a>
+                    </li>
+                    <li class="{{activeMenu === 'contacts' ? 'active' : ''}}">
+                        <a href="/admin/contacts">
+                            <i class="fas fa-envelope"></i>
+                            <span>İletişim</span>
+                        </a>
+                    </li>
+                    <li class="{{activeMenu === 'services' ? 'active' : ''}}">
+                        <a href="/admin/services">
+                            <i class="fas fa-cogs"></i>
+                            <span>Hizmetler</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="/" target="_blank">
+                            <i class="fas fa-external-link-alt"></i>
+                            <span>Siteyi Görüntüle</span>
+                        </a>
+                    </li>
+                </ul>
+            </nav>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <header class="main-header">
+                <div class="header-left">
+                    <h1>{{title}}</h1>
+                </div>
+                <div class="header-right">
+                    <div class="user-info">
+                        <i class="fas fa-user-circle"></i>
+                        <span>Admin</span>
+                    </div>
+                </div>
+            </header>
+
+            <div class="content">
+                {{body}}
+            </div>
+        </main>
+    </div>
+
+    <script>
+        // Simple admin functionality
+        document.addEventListener('DOMContentLoaded', function() {
+            // Add any admin-specific JavaScript here
+            console.log('Admin panel loaded');
+        });
+    </script>
+</body>
+</html>
